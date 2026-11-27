@@ -1,0 +1,31 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "tests/fixtures/course-moodle3-standard.html",
+          "tests/fixtures/course-moodle4-section-page.html",
+          "tests/fixtures/phase2/assign.html",
+          "tests/fixtures/phase2/book-ch1.html",
+          "tests/fixtures/phase2/book-ch2.html"
+        ],
+        "createdAt": "2026-11-27T03:55:30.497Z",
+        "reason": "Agent: HTML fixtures consumed by scanner.test.mjs provide Moodle parser inputs and intentionally omit theme CSS."
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "tests/fixtures/course-moodle3-standard.html",
+          "tests/fixtures/course-moodle4-section-page.html"
+        ],
+        "createdAt": "2026-11-27T03:55:30.579Z",
+        "reason": "Agent: These course fixtures reproduce Moodle h1 course titles followed by h3 section titles for the scanner tests."
+      }
+    ]
+  }
+}
