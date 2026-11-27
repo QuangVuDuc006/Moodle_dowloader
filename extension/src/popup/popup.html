@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moodle Document Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="header-icon" aria-hidden="true">📥</div>
+        <div class="header-titles">
+          <h1 class="header-title">Moodle Downloader</h1>
+          <span class="header-subtitle" id="courseSubtitle">Sẵn sàng quét tài liệu môn học</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <label class="toggle-control" for="includePhase2Check" title="Quét thêm các tệp đính kèm trong Trang, Sách & Bài tập">
+          <input type="checkbox" id="includePhase2Check" checked>
+          <span class="toggle-label">Quét cả Page, Book & đề bài</span>
+        </label>
+        <button type="button" id="scanBtn" class="btn btn-primary" aria-label="Quét tài liệu từ tab hiện tại">
+          <span class="btn-icon" aria-hidden="true">🔍</span>
+          <span class="btn-text">Quét tài liệu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live status banner for accessibility announcements -->
+    <div id="liveStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+    <!-- Active download job panel (shown when a download batch exists) -->
+    <section id="jobSection" class="job-section hidden" aria-labelledby="jobHeading">
+      <div class="job-card">
+        <div class="job-header">
+          <div class="job-title-group">
+            <span class="job-badge" id="jobStatusBadge">Đang tải</span>
+            <h2 id="jobHeading" class="job-course-title">CS101</h2>
+          </div>
+          <span id="jobPercentText" class="job-percent">0%</span>
+        </div>
+
+        <div class="progress-bar-container" role="progressbar" id="jobProgressBar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar-fill" id="jobProgressFill"></div>
+        </div>
+
+        <div class="job-stats-row" id="jobStatsRow">
+          <span class="stat-pill stat-queued" id="statQueued">Chờ: 0</span>
+          <span class="stat-pill stat-downloading" id="statDownloading">Đang tải: 0</span>
+          <span class="stat-pill stat-completed" id="statCompleted">Xong: 0</span>
+          <span class="stat-pill stat-failed" id="statFailed">Lỗi: 0</span>
+        </div>
+
+        <!-- Retry failed section -->
+        <div id="failedItemsBox" class="failed-box hidden">
+          <div class="failed-box-header">
+            <span class="failed-box-title">Tệp tải không thành công:</span>
+            <label class="checkbox-label failed-select-all-label" for="selectAllFailedCheck">
+              <input type="checkbox" id="selectAllFailedCheck" checked>
+              <span>Chọn tất cả lỗi</span>
+            </label>
+          </div>
+          <ul id="failedItemsList" class="failed-items-list" aria-label="Danh sách tệp bị lỗi"></ul>
+          <button type="button" id="retryFailedBtn" class="btn btn-warning btn-sm">
+            <span>Thử lại mục lỗi đã chọn</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main dynamic content area for scan states -->
+    <main class="main-content" id="mainContent">
+      <!-- State: Idle -->
+      <section id="stateIdle" class="state-panel state-idle">
+        <div class="state-icon" aria-hidden="true">💡</div>
+        <h2 class="state-title">Chưa có dữ liệu môn học</h2>
+        <p class="state-desc">Hãy mở trang môn học Moodle trên tab đang xem và nhấn nút <strong>Quét tài liệu</strong> ở trên.</p>
+      </section>
+
+      <!-- State: Scanning -->
+      <section id="stateScanning" class="state-panel state-scanning hidden" aria-busy="true" role="status">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2 class="state-title">Đang quét tài liệu...</h2>
+        <p class="state-desc">Đang duyệt các tuần học, tệp đính kèm và thư mục tài liệu.</p>
+      </section>
+
+      <!-- State: Non-Moodle guidance -->
+      <section id="stateNonMoodle" class="state-panel state-warning hidden">
+        <div class="state-icon" aria-hidden="true">⚠️</div>
+        <h2 class="state-title">Không phải trang môn học Moodle</h2>
+        <p id="nonMoodleMessage" class="state-desc">Vui lòng mở một môn học trên Moodle (đường dẫn thường có dạng <code>/course/view.php?id=...</code>) rồi bấm Quét lại.</p>
+      </section>
+
+      <!-- State: Empty results -->
+      <section id="stateEmpty" class="state-panel state-empty hidden">
+        <div class="state-icon" aria-hidden="true">📭</div>
+        <h2 class="state-title">Không tìm thấy tài liệu</h2>
+        <p id="emptyMessage" class="state-desc">Môn học này không có tệp tài liệu nào có thể tải về.</p>
+      </section>
+
+      <!-- State: Scan Error -->
+      <section id="stateError" class="state-panel state-error hidden" role="alert">
+        <div class="state-icon" aria-hidden="true">❌</div>
+        <h2 class="state-title">Đã xảy ra lỗi khi quét</h2>
+        <p id="errorMessage" class="state-desc">Không thể kết nối hoặc lấy dữ liệu từ trang web.</p>
+      </section>
+
+      <!-- State: Scan Results Ready -->
+      <section id="stateResults" class="results-panel hidden">
+        <!-- Incomplete scan / warnings banner -->
+        <div id="incompleteWarning" class="warning-banner hidden" role="alert">
+          <div class="warning-icon" aria-hidden="true">⚠️</div>
+          <div class="warning-body">
+            <strong class="warning-title">Quét chưa trọn vẹn</strong>
+            <p id="incompleteNoticeText" class="warning-text"></p>
+          </div>
+        </div>
+
+        <label class="download-layout" for="downloadLayout">
+          <span>Cách lưu tệp</span>
+          <select id="downloadLayout">
+            <option value="sections">Chia theo chương</option>
+            <option value="flat">Gom chung một thư mục</option>
+          </select>
+        </label>
+
+        <!-- Sticky Action Bar -->
+        <div class="results-actions-bar">
+          <label class="checkbox-label" for="selectAllReadyCheck">
+            <input type="checkbox" id="selectAllReadyCheck" checked>
+            <span id="selectAllLabelText">Chọn tất cả (0)</span>
+          </label>
+          <button type="button" id="startDownloadBtn" class="btn btn-success">
+            <span class="btn-icon" aria-hidden="true">⬇️</span>
+            <span id="downloadBtnText">Tải mục đã chọn (0)</span>
+          </button>
+        </div>
+
+        <!-- Candidates list grouped by section -->
+        <div id="sectionsContainer" class="sections-container" aria-label="Danh sách tài liệu môn học"></div>
+
+        <!-- Non-downloadable candidates section (external, locked, manual) -->
+        <div id="otherSection" class="other-section hidden">
+          <div class="other-section-header">
+            <h3 class="other-section-title">Mục cần mở thủ công hoặc bị khóa (<span id="otherCount">0</span>)</h3>
+            <span class="other-hint">Các liên kết ngoài hoặc mục bị giới hạn điều kiện</span>
+          </div>
+          <div id="otherItemsContainer" class="other-items-container"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
