@@ -1,100 +1,66 @@
-# Moodle Document Downloader (Microsoft Edge Extension)
+# Moodle Document Downloader cho Microsoft Edge
 
-Extension **Microsoft Edge (Manifest V3)** giúp sinh viên quét và tải hàng loạt tài liệu học tập trên **Moodle** trực tiếp bằng phiên đăng nhập hiện tại của trình duyệt, lưu có tổ chức theo môn học và tuần/chương.
+Tải nhiều tài liệu từ một môn Moodle chỉ trong một lượt. Bạn có thể tải PDF, Word, PowerPoint, Excel, ZIP và các tệp khác mà tài khoản Moodle của bạn có quyền tải. Chọn lưu theo từng chương hoặc gom tệp vào một thư mục để dễ sao chép.
 
-> [!IMPORTANT]
-> **Trạng thái xác minh hiện tại:** Extension **đã kiểm trên fixture/demo và chạy nạp thử trên Microsoft Edge (Load unpacked), chưa xác minh trên Moodle thật của trường.**
+**[⬇ Tải tiện ích (.zip)](https://github.com/QuangVuDuc006/Moodle_dowloader/raw/refs/heads/main/dist/moodle-edge-downloader.zip)**
 
----
+## Cài đặt trên Edge
 
-## 1. Cài đặt trên Microsoft Edge (Load unpacked)
+Bạn chỉ cần Microsoft Edge trên máy tính và tài khoản truy cập Moodle. Tải bản ZIP từ GitHub, giải nén rồi chọn thư mục đã giải nén trong Edge.
 
-1. Mở Microsoft Edge và truy cập `edge://extensions`.
-2. Bật công tắc **Developer mode** (Chế độ nhà phát triển).
-3. Bấm **Load unpacked** (Tải tiện ích đã giải nén).
-4. Chọn thư mục **`extension/`** trong workspace (thư mục chứa tệp `manifest.json`).
-5. Ghim biểu tượng **Moodle Document Downloader** lên thanh công cụ Edge nếu cần.
+1. Tải **moodle-edge-downloader.zip** bằng nút ở trên. Trên Windows, bấm chuột phải vào tệp ZIP và chọn **Giải nén tất cả** (Extract All).
+2. Mở Microsoft Edge, nhập `edge://extensions` vào thanh địa chỉ và nhấn **Enter**.
+3. Bật **Chế độ nhà phát triển** (Developer mode), rồi bấm **Tải tiện ích đã giải nén** (Load unpacked).
+4. Chọn thư mục vừa giải nén, nơi bạn thấy tệp `manifest.json`. Giữ thư mục này ở một vị trí dễ tìm vì Edge đọc tiện ích từ đó.
+5. Bấm biểu tượng **Tiện ích mở rộng** (Extensions) trên thanh công cụ Edge, rồi chọn **Moodle Document Downloader**. Bạn có thể ghim tiện ích để mở nhanh hơn.
 
-### Bản đóng gói ZIP
+## Tải tài liệu từ một môn
 
-- Tệp ZIP sẵn sàng phân phối/lưu trữ: `dist/moodle-edge-downloader.zip` (chứa `manifest.json` ở gốc).
-- Tạo lại file ZIP bằng lệnh:
+1. Đăng nhập Moodle như bình thường và mở **trang chính của môn học**.
+2. Mở **Moodle Document Downloader** và bấm **Quét tài liệu**. Tùy chọn **Quét cả Page, Book & đề bài** được bật sẵn để tìm thêm tệp đính kèm trong trang bài giảng, sách và đề bài.
+3. Bấm **Chọn tất cả** hoặc đánh dấu từng tệp bạn muốn tải. Danh sách vẫn được nhóm theo tuần hoặc chương để bạn dễ kiểm tra.
+4. Chọn **Cách lưu tệp**, rồi bấm **Tải mục đã chọn**. Đợi lượt hiện tại hoàn tất trước khi bắt đầu lượt mới.
 
-```powershell
-npm run package
-```
+| Cách lưu | Ví dụ trong thư mục tải xuống của Edge |
+| --- | --- |
+| **Chia theo chương** (mặc định) | `Cấu trúc dữ liệu/C3 - Lists/Bài giảng.pdf` |
+| **Gom chung một thư mục** | `Cấu trúc dữ liệu - Tất cả tài liệu/Bài giảng.pdf` |
 
-> Lưu ý: Chỉ gửi lên Microsoft Edge Add-ons (Partner Center) khi có yêu cầu riêng.
+Chọn **Gom chung một thư mục** nếu bạn muốn sao chép toàn bộ tệp đã chọn sang chỗ khác trong một lần. Nếu hai tệp trùng tên, Edge giữ cả hai bằng hậu tố như `Bài giảng (2).pdf`.
 
----
+Bạn có thể đóng cửa sổ tiện ích khi đang tải và mở lại để xem tiến độ. Nếu có lỗi, chọn các tệp bị lỗi rồi bấm **Thử lại mục lỗi đã chọn**. Tệp thử lại dùng cách lưu của lượt tải ban đầu.
 
-## 2. Hướng dẫn sử dụng
+## Khi quét thiếu hoặc tải lỗi
 
-1. Đăng nhập Moodle trên Microsoft Edge như bình thường và mở trang chính của một môn học (ví dụ `.../course/view.php?id=...`).
-2. Bấm biểu tượng **Moodle Document Downloader** trên thanh công cụ Edge.
-3. Chọn/bỏ chọn tùy chọn **Quét cả Page, Book & đề bài** nếu muốn quét thêm tài liệu đính kèm giai đoạn 2 (mặc định bật).
-4. Bấm **Quét tài liệu**.
-5. Xem danh sách tệp được nhóm theo tuần/chương:
-   - Dùng **Chọn tất cả** hoặc tích chọn từng tệp muốn tải.
-   - Các mục **URL ngoài Moodle**, **Mục bị khóa**, hoặc **Thư mục ZIP dạng POST** được hiển thị riêng để mở thủ công.
-   - Nếu có section quét chưa hết hoặc hết phiên đăng nhập, cảnh báo sẽ hiển thị ở đầu danh sách.
-6. Chọn **Cách lưu tệp**, rồi bấm **Tải mục đã chọn**.
-   - **Chia theo chương** (mặc định) lưu vào `Downloads/<Tên môn>/<Tuần hoặc chương>/[Thư mục con/]<Tên tệp>`.
-   - **Gom chung một thư mục** lưu tất cả tệp đã chọn vào `Downloads/<Tên môn> - Tất cả tài liệu/<Tên tệp>`. Tệp trùng tên được thêm hậu tố để giữ cả hai. Khi thử lại, tệp vẫn vào cùng thư mục của lượt tải.
-7. Bạn có thể đóng popup trong khi đang tải và mở lại bất kỳ lúc nào để xem tiến độ (`Đang chờ`, `Đang tải`, `Đã tải`, `Lỗi`) của đúng môn đang tải, hoặc chọn riêng các mục lỗi và bấm **Thử lại mục lỗi đã chọn**.
+| Bạn thấy gì? | Cách xử lý |
+| --- | --- |
+| **Load unpacked** báo lỗi | Kiểm tra bạn đã giải nén ZIP và chọn thư mục chứa `manifest.json`. |
+| Tiện ích báo tab hiện tại không phải trang môn Moodle | Mở trang chính của môn, thường có địa chỉ dạng `/course/view.php?id=...`, rồi quét lại. |
+| Phiên đăng nhập hết hạn | Đăng nhập lại Moodle rồi thử lại mục bị lỗi. Nếu vẫn lỗi, quét lại để lấy liên kết mới. |
+| **Quét chưa trọn vẹn** hoặc danh sách thiếu tệp | Xem cảnh báo trong tiện ích, đối chiếu với từng tuần hoặc chương, rồi mở trực tiếp các mục bị thiếu trên Moodle. |
+| Mục yêu cầu mở thủ công | Mở mục đó trên Moodle để dùng nút tải của trang. Trường hợp này có thể gặp ở liên kết Google Drive, OneDrive hoặc một số thư mục ZIP. |
 
-### Chạy thử với trang Moodle mô phỏng (Demo)
+## Phạm vi hỗ trợ và quyền riêng tư
 
-Nếu chưa có Moodle thật, bạn có thể chạy máy chủ mô phỏng cục bộ đi kèm:
+Tiện ích tìm tệp đăng trực tiếp trên trang môn, tệp trong thư mục Moodle và tệp đính kèm trong Page, Book hoặc đề bài. Quyền truy cập vẫn theo tài khoản Moodle của bạn. Nội dung như điểm, bài nộp, quiz và diễn đàn nằm ngoài phạm vi tải.
 
-```powershell
+Tiện ích dùng phiên đăng nhập đang mở trong Edge và không yêu cầu nhập mật khẩu riêng. Kết quả quét gần nhất và tiến độ tải được lưu cục bộ trong trình duyệt. Tiện ích dùng các quyền `activeTab`, `scripting`, `downloads` và `storage`, và không gửi dữ liệu ra máy chủ bên thứ ba.
+
+Bản hiện tại đã được kiểm tra trên Edge với Moodle mô phỏng. Kết quả quét có thể khác tùy giao diện, phiên bản và cấu hình Moodle của từng trường.
+
+## Cập nhật tiện ích
+
+Tải bản ZIP mới và giải nén đè các tệp vào đúng thư mục bạn đã chọn khi cài. Sau đó mở `edge://extensions` và bấm **Tải lại** (Reload) trên thẻ **Moodle Document Downloader**. Nếu tải mã nguồn của repo, bạn có thể chọn thư mục `extension/` khi cài.
+
+## Dành cho người đóng góp
+
+Dùng **Node.js 24 trở lên** để chạy kiểm thử và demo. Lệnh đóng gói cần **Python 3**.
+
+```sh
+npm test
 node demo/mock-moodle-server.mjs 4173
 ```
 
-Sau đó mở `http://127.0.0.1:4173/course/view.php?id=101` trên Microsoft Edge, bấm extension và quét thử.
+Sau khi chạy demo, mở `http://127.0.0.1:4173/course/view.php?id=101` trên Edge để quét thử. Chạy `npm run package` để tạo lại `dist/moodle-edge-downloader.zip`.
 
----
-
-## 3. Phạm vi hỗ trợ
-
-| Nhóm nguồn | Trạng thái hỗ trợ | Ghi chú |
-| --- | --- | --- |
-| **File** trên trang môn (`mod/resource`) | Hỗ trợ (MVP) | Hỗ trợ link trực tiếp, trang xem trung gian, link tương đối và URL không có phần mở rộng. |
-| **Folder** Moodle (`mod/folder`) | Hỗ trợ (MVP) | Duyệt cây thư mục và thư mục con; hỗ trợ tải từng tệp hoặc gói ZIP dạng GET. Thư mục ZIP dạng POST được liệt kê để mở thủ công. |
-| **Tệp gắn trực tiếp trong section** | Hỗ trợ (MVP) | Quét link tệp trong nội dung tuần/chương/label và nhóm theo tiêu đề section. |
-| **Section có trang riêng** | Hỗ trợ (MVP) | Theo các link section cùng môn học, có chống vòng lặp và giới hạn số trang quét. |
-| **Page, Book, Assignment** | Hỗ trợ (Giai đoạn 2) | Tải tệp đính kèm trong Page, các chương Book (theo mục lục) và phần đề bài Assignment (loại trừ bài nộp và phản hồi của sinh viên). Không xuất toàn văn HTML/PDF. |
-| **URL ngoài Moodle & mục bị khóa** | Hiển thị mở thủ công | Không tự động tải Google Drive, OneDrive hoặc tài nguyên ngoài origin Moodle. |
-| **Quiz, Forum, Điểm, Bài nộp, Sao lưu** | Ngoài phạm vi | Bị bỏ qua khi quét. |
-
----
-
-## 4. Quyền của extension (`manifest.json`)
-
-Extension sử dụng Manifest V3 với tập quyền tối thiểu:
-
-- `activeTab`: Đọc DOM và URL của tab Moodle hiện tại chỉ khi người dùng bấm vào extension.
-- `scripting`: Thực thi `fetch(..., { credentials: "same-origin" })` bên trong chính tab Moodle đang mở để lấy HTML trang section/folder/file wrapper bằng phiên đăng nhập hiện có, **không đọc hay lưu cookie/token đăng nhập**.
-- `downloads`: Tải tệp qua Edge Downloads API, gợi ý đường dẫn lưu sạch theo quy tắc Windows và theo dõi trạng thái hoàn tất/lỗi.
-- `storage`: Lưu kết quả quét gần nhất và trạng thái hàng đợi tải cục bộ (`chrome.storage.local`) để khôi phục khi đóng/mở lại popup hoặc khi Service Worker khởi động lại.
-
-Extension **không** xin `<all_urls>` hay `host_permissions` rộng, và **không** gửi dữ liệu ra máy chủ bên thứ ba.
-
----
-
-## 5. Kiểm thử & Mức độ xác minh
-
-Chạy toàn bộ bộ kiểm thử bằng Node.js (v24+):
-
-```powershell
-npm test
-```
-
-### Bảng tổng hợp xác minh
-
-| Hạng mục | Đã kiểm chứng trên | Ghi chú |
-| --- | --- | --- |
-| Cài đặt extension trên Edge (`Load unpacked`) & khởi chạy Service Worker | **Microsoft Edge 158.0.4370.45** | Kiểm tra thực tế bằng `--load-extension` + CDP. |
-| Quét MVP (File, Folder, inline, section riêng, trùng link, trùng tên khác nội dung, 403/404/login, ngoài phạm vi) | **Fixture & Mock Server cục bộ** | Chưa xác minh trên Moodle thật của trường. |
-| Quét Giai đoạn 2 (Page, Book nhiều chương, đề bài Assignment & loại trừ bài nộp) | **Fixture & Mock Server cục bộ** | Chưa xác minh trên Moodle thật của trường. |
-| Tải tệp, làm sạch tên file Windows, chống ghi đè, phát hiện HTML thay cho tệp, thử lại mục lỗi, khôi phục trạng thái | **Node unit test & Integration test (adapter đĩa thật)** | Cần kiểm chứng thêm hành vi khởi động lại Service Worker thực tế khi tải dài trên Edge. |
+Nếu gặp lỗi, hãy [mở một issue](https://github.com/QuangVuDuc006/Moodle_dowloader/issues/new) với bước tái hiện, phiên bản Edge và loại tài liệu gặp lỗi. Hãy che thông tin tài khoản và đường dẫn riêng tư trong ảnh chụp trước khi đăng.
